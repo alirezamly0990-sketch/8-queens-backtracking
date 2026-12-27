@@ -12,7 +12,7 @@ def solve_n_queens(n: int = 8):
         nonlocal calls, column_checks
         calls += 1
 
-        # Base case: all n queens are safely placed
+        
         if r == n + 1:
             solutions.append(q[1:].copy())
             return
@@ -22,17 +22,17 @@ def solve_n_queens(n: int = 8):
             a = r - c + n
             b = r + c
 
-            # Skip if column or either diagonal is already under attack
+            
             if C[c] or D[a] or S[b]:
                 continue
 
-            # Place queen and mark column/diagonals as occupied (Apply)
+            
             q[r] = c
             C[c] = D[a] = S[b] = True
 
             queens(r + 1)
 
-            # Remove queen and restore state (Undo / Backtrack)
+            
             C[c] = D[a] = S[b] = False
             q[r] = 0
 
